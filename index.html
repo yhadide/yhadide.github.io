@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youness Hadide | Creative Engineer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #f0f0f0; --ink: #111111; --white: #ffffff;
+            --c1: #FF6B6B; --c2: #4ECDC4; --c3: #FFE66D; 
+            --c4: #1A535C; --c5: #FF9F1C; --c6: #ff006e;
+            --border: 3px solid var(--ink);
+            --shadow: 8px 8px 0 var(--ink);
+            --shadow-hover: 12px 12px 0 var(--ink);
+        }
+
+        * { box-sizing: border-box; cursor: none; }
+        body {
+            background-color: var(--bg);
+            background-image: linear-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--ink);
+            font-family: 'Space Mono', monospace;
+            margin: 0; overflow-x: hidden;
+        }
+
+        /* --- CURSOR --- */
+        #cursor {
+            position: fixed; top: 0; left: 0; width: 20px; height: 20px;
+            background: var(--ink); border-radius: 50%; pointer-events: none;
+            z-index: 9999; transform: translate(-50%, -50%);
+            mix-blend-mode: difference; transition: width 0.2s, height 0.2s;
+        }
+        body:hover #cursor { width: 40px; height: 40px; }
+        
+        @media (hover: none) and (pointer: coarse) {
+            #cursor { display: none !important; }
+            * { cursor: auto !important; }
+        }
+
+        /* --- MARQUEE --- */
+        .marquee-container {
+            background: var(--ink); color: var(--white);
+            border-bottom: var(--border); padding: 15px 0;
+            overflow: hidden; position: relative;
+        }
+        .marquee-track { display: flex; width: max-content; animation: scroll 40s linear infinite; }
+        .marquee-content {
+            font-family: 'Lexend Mega', sans-serif; font-size: 1.2rem;
+            text-transform: uppercase; white-space: nowrap; padding-right: 50px;
+        }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- HEADER (MOBILE FIXED) --- */
+        header { 
+            text-align: center; padding: 80px 20px 40px; position: relative; 
+            overflow: hidden; /* Empêche le débordement horizontal */
+        }
+        
+        h1 {
+            font-family: 'Lexend Mega', sans-serif; 
+            font-size: clamp(2.5rem, 10vw, 6rem); /* Taille adaptative */
+            line-height: 0.9; text-transform: uppercase; margin: 0;
+            position: relative; display: inline-block; z-index: 2;
+            max-width: 100%; word-break: break-word; /* Force le retour à la ligne si besoin */
+        }
+
+        /* Glitch Shadow Effect */
+        h1::after {
+            content: attr(data-text); /* Récupère le texte depuis le HTML */
+            position: absolute; top: 4px; left: 4px;
+            width: 100%; height: 100%;
+            color: transparent; -webkit-text-stroke: 2px var(--c6);
+            font-family: 'Lexend Mega', sans-serif; z-index: -1;
+            /* Pas de white-space: nowrap ici pour permettre le wrap */
+        }
+
+        .tagline {
+            background: var(--white); border: var(--border); box-shadow: 4px 4px 0 var(--ink);
+            padding: 10px 20px; font-weight: 700; display: inline-block;
+            transform: rotate(-2deg); margin-top: 20px; font-size: 1rem;
+        }
+
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap; }
+        .social-icon {
+            width: 50px; height: 50px; background: var(--white); border: var(--border);
+            box-shadow: 4px 4px 0 var(--ink); display: flex; align-items: center;
+            justify-content: center; font-size: 1.3rem; color: var(--ink);
+            text-decoration: none; transition: all 0.3s;
+        }
+        .social-icon:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--ink); }
+        .social-icon.linkedin { background: #0077B5; color: white; }
+        .social-icon.github { background: #333; color: white; }
+        .social-icon.email { background: var(--c1); color: white; }
+
+        /* --- GRID --- */
+        .project-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px; max-width: 1400px; margin: 40px auto; padding: 0 20px 100px;
+        }
+
+        .card {
+            background: var(--white); border: var(--border); box-shadow: var(--shadow);
+            display: flex; flex-direction: column; transition: 0.3s; height: 100%;
+        }
+        .card:hover { transform: translate(-8px, -8px); box-shadow: var(--shadow-hover); }
+        
+        .card:nth-child(1) .card-header { background: var(--c1); }
+        .card:nth-child(2) .card-header { background: var(--c2); }
+        .card:nth-child(3) .card-header { background: var(--c3); }
+        .card:nth-child(4) .card-header { background: var(--c4); color: white; }
+        .card:nth-child(5) .card-header { background: var(--c5); }
+
+        .card-header {
+            padding: 15px 20px; border-bottom: var(--border); font-family: 'Lexend Mega', sans-serif;
+            font-weight: 900; text-transform: uppercase; font-size: 1.1rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .icon-box {
+            width: 30px; height: 30px; background: var(--white); border: 2px solid var(--ink);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; color: var(--ink);
+        }
+        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .role {
+            display: inline-block; background: var(--ink); color: var(--white);
+            padding: 5px 10px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 15px;
+        }
+        .description { font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px; color: #333; }
+        
+        .btn-view {
+            width: 100%; background: transparent; border: var(--border); padding: 15px;
+            font-family: 'Lexend Mega', sans-serif; font-weight: 900; text-transform: uppercase;
+            font-size: 1rem; transition: 0.2s; text-align: center; cursor: none;
+        }
+        .btn-view:hover { background: var(--ink); color: var(--white); }
+
+        /* --- MODAL --- */
+        #frame {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: var(--c3); z-index: 10000; transform: translateY(100%);
+            transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+            display: flex; flex-direction: column; border: 10px solid var(--ink);
+        }
+        #frame.active { transform: translateY(0); }
+
+        .frame-header {
+            background: var(--ink); color: var(--white); padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'Lexend Mega', sans-serif; border-bottom: 3px solid var(--white);
+        }
+        /* Dynamic Title Styling */
+        .window-title { font-size: 1.2rem; }
+
+        .close-trigger { 
+            background: var(--c1); border: 2px solid var(--white); color: var(--white); 
+            padding: 8px 15px; font-weight: 900; cursor: none; transition: 0.2s;
+        }
+        .close-trigger:hover { background: var(--white); color: var(--ink); }
+
+        .showcase-layout { display: flex; height: 100%; overflow: hidden; background: var(--white); }
+        
+        .project-details { 
+            width: 35%; padding: 60px; border-right: var(--border); overflow-y: auto; 
+            display: flex; flex-direction: column; 
+        }
+        
+        .project-visuals { 
+            width: 65%; overflow-y: auto; padding: 40px; background-color: #f4f4f4; 
+            display: flex; flex-direction: column; align-items: center; position: relative;
+        }
+
+        /* --- CENTER STAGE VIEW TOGGLE --- */
+        .view-toggle-container {
+            display: flex; margin-bottom: 40px; 
+            background: var(--white); border: 3px solid var(--ink); 
+            box-shadow: 8px 8px 0 var(--ink);
+            position: sticky; top: 0; z-index: 50;
+        }
+        .toggle-btn {
+            background: transparent; border: none; color: var(--ink);
+            padding: 15px 40px; font-weight: 900; text-transform: uppercase; 
+            font-family: 'Lexend Mega'; font-size: 1rem; cursor: none;
+            transition: 0.2s; border-right: 3px solid var(--ink);
+        }
+        .toggle-btn:last-child { border-right: none; }
+        .toggle-btn:hover { background: #eee; }
+        .toggle-btn.active { background: var(--ink); color: var(--white); }
+
+        .detail-title { font-family: 'Lexend Mega'; font-size: 2.5rem; line-height: 1; margin-bottom: 20px; text-transform: uppercase; }
+        .detail-text { font-size: 1rem; line-height: 1.6; flex-grow: 1; }
+        
+        /* LAUNCH BUTTON (Inside Modal Only) */
+        #launch-btn {
+            display: block; margin-top: 30px; padding: 20px; text-align: center;
+            background: var(--c2); border: 3px solid var(--ink); color: var(--ink);
+            font-family: 'Lexend Mega'; font-weight: 900; font-size: 1.2rem;
+            text-decoration: none; box-shadow: 6px 6px 0 var(--ink); transition: 0.2s;
+            text-transform: uppercase; cursor: none;
+        }
+        #launch-btn:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 var(--ink); }
+
+        .view-container { display: none; width: 100%; text-align: center; }
+        .view-container.active { display: block; animation: fadeIn 0.5s; }
+        
+        .img-desktop { width: 100%; border: var(--border); box-shadow: 10px 10px 0 var(--ink); }
+        .img-mobile { width: 320px; border: var(--border); border-radius: 30px; box-shadow: 10px 10px 0 var(--ink); margin: 0 auto; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 900px) {
+            .showcase-layout { flex-direction: column; }
+            .project-details { width: 100%; max-height: 40%; border-right: none; border-bottom: var(--border); padding: 30px; }
+            .project-visuals { width: 100%; height: 60%; padding: 20px; }
+            .detail-title { font-size: 1.8rem; }
+            .window-title { font-size: 0.9rem; }
+            .toggle-btn { padding: 10px 20px; font-size: 0.8rem; }
+            #launch-btn { font-size: 1rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="cursor"></div>
+    <div class="marquee-container">
+        <div class="marquee-track">
+            <div class="marquee-content">/// AVAILABLE FOR HIRE /// FULLSTACK ENGINEER /// .NET CORE & REACT SPECIALIST /// OPEN TO WORK ///</div>
+            <div class="marquee-content">/// AVAILABLE FOR HIRE /// FULLSTACK ENGINEER /// .NET CORE & REACT SPECIALIST /// OPEN TO WORK ///</div>
+        </div>
+    </div>
+
+    <header>
+        <h1 data-text="YOUNESS HADIDE">Youness Hadide</h1>
+        <br>
+        <div class="tagline">ENGINEERING ROBUST DIGITAL EXPERIENCES</div>
+        <div class="social-links">
+            <a href="https://linkedin.com/in/youness-hadide" target="_blank" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/youness-hadide" target="_blank" class="social-icon github"><i class="fab fa-github"></i></a>
+            <a href="mailto:youness.hadide@gmail.com" class="social-icon email"><i class="fas fa-envelope"></i></a>
+        </div>
+    </header>
+
+    <div class="project-grid">
+        <div class="card">
+            <div class="card-header">LOHM.ma <div class="icon-box"><i class="fa-solid fa-droplet"></i></div></div>
+            <div class="card-body">
+                <span class="role">E-commerce Specialist</span>
+                <p class="description">Marque premium de soins pour hommes. Boutique Shopify complète avec Routine Builder et packs personnalisés.</p>
+                <button class="btn-view" onclick="openProject('lohm_desk.png', 'lohm_mob.png', 'LOHM.ma', 'Développement d\'une plateforme Shopify haut de gamme pour le skincare masculin. Focus sur la rigueur dermatologique avec un système de routine en 4 étapes : Nettoyer, Exfolier, Nourrir et Protéger.', 'https://lohm.ma')">OPEN PROJECT</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">Golden Beach <div class="icon-box"><i class="fa-solid fa-umbrella-beach"></i></div></div>
+            <div class="card-body">
+                <span class="role">Real Estate UX</span>
+                <p class="description">Villas d’exception à 350m de la plage. Landing page immobilière de luxe avec système de réservation de visite.</p>
+                <button class="btn-view" onclick="openProject('goldbea_desk.png', 'goldbea_mob.png', 'Golden Beach Villas', 'Villas de luxe sur 3 niveaux à Bouknadel. Design contemporain mettant en avant le cadre de vie : 240m² habitables, piscine commune et proximité mer. Interface orientée conversion.', 'https://goldenbeachvillas.com')">OPEN PROJECT</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">Speed AF <div class="icon-box"><i class="fa-solid fa-bolt"></i></div></div>
+            <div class="card-body">
+                <span class="role">Platform Architect</span>
+                <p class="description">Logistique 2.0. Refonte MCSP avec workflows automatisés et paiements COD garantis en 24h.</p>
+                <button class="btn-view" onclick="openProject('speedaf_desk.png', 'speedaf_mob.png', 'Speed AF Express', 'Nouvelle plateforme Speedaf avec système MCSP 2.0. Automatisation du ramassage immédiat et interface dashboard unifiée. Solution adoptée par 5000+ commerçants.', 'https://speed-af.com')">OPEN PROJECT</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">The Archimates <div class="icon-box"><i class="fa-solid fa-graduation-cap"></i></div></div>
+            <div class="card-body">
+                <span class="role">EdTech Developer</span>
+                <p class="description">Leader en préparation aux concours d'architecture. Formation 100% en ligne pour bacheliers (ENA/SAP+D).</p>
+                <button class="btn-view" onclick="openProject('archi_desk.png', 'archi_mob.png', 'The Archimates', 'Plateforme éducative pour futurs architectes. Programme structuré en 9 modules : du dessin d\'ambiance à la géométrie de perception. Accompagnement pas à pas par l\'architecte Ismail Benabdillah.', 'https://thearchimates.com')">OPEN PROJECT</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">Derrick Draa <div class="icon-box"><i class="fa-solid fa-ship"></i></div></div>
+            <div class="card-body">
+                <span class="role">Corporate Branding</span>
+                <p class="description">TOP 5 Mondial en maintenance de conteneurs. Site corporate pour le leader africain de la logistique Reefer.</p>
+                <button class="btn-view" onclick="openProject('derrick_desk.png', 'derrick_mob.png', 'Derrick Draa', 'Représentant officiel Carrier/Thermo King en Afrique. Site vitrine B2B pour la vente, maintenance et aménagement de conteneurs Dry & Frigorifiques.', 'https://derrickdraa.com')">OPEN PROJECT</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="frame">
+        <div class="frame-header">
+            <div id="window-title" class="window-title">PROJECT_VIEW.EXE</div>
+            <button class="close-trigger" onclick="closeProject()">[X] CLOSE WINDOW</button>
+        </div>
+        <div class="showcase-layout">
+            <div class="project-details">
+                <div>
+                    <h2 id="desc-title" class="detail-title">Project Name</h2>
+                    <hr style="border: 2px solid #000; margin-bottom: 20px;">
+                    <p id="desc-text" class="detail-text"></p>
+                </div>
+                <a id="launch-btn" href="#" target="_blank">LAUNCH WEBSITE <i class="fas fa-external-link-alt"></i></a>
+            </div>
+            
+            <div class="project-visuals">
+                <div class="view-toggle-container">
+                    <button id="tab-desk" class="toggle-btn active" onclick="switchView('desktop')"><i class="fas fa-desktop"></i> DESKTOP</button>
+                    <button id="tab-mob" class="toggle-btn" onclick="switchView('mobile')"><i class="fas fa-mobile-alt"></i> MOBILE</button>
+                </div>
+
+                <div id="desktop-view" class="view-container active">
+                    <img id="img-desktop" class="img-desktop" src="">
+                </div>
+                <div id="mobile-view" class="view-container">
+                    <img id="img-mobile" class="img-mobile" src="">
+                </div>
+                <div style="height:100px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (window.matchMedia("(hover: hover)").matches) {
+            const cursor = document.getElementById('cursor');
+            document.addEventListener('mousemove', e => { cursor.style.top = e.clientY+'px'; cursor.style.left = e.clientX+'px'; });
+        }
+
+        function openProject(d, m, t, tx, url) {
+            // Set Images
+            document.getElementById('img-desktop').src = d; 
+            document.getElementById('img-mobile').src = m;
+            
+            // Set Text
+            document.getElementById('desc-title').innerText = t; 
+            document.getElementById('desc-text').innerText = tx;
+            
+            // Set Dynamic Window Title
+            document.getElementById('window-title').innerText = t.toUpperCase() + ".EXE";
+            
+            // Set Launch Button URL
+            document.getElementById('launch-btn').href = url;
+
+            // Reset View to Desktop
+            switchView('desktop');
+            
+            // Open Modal
+            document.getElementById('frame').classList.add('active'); 
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProject() { 
+            document.getElementById('frame').classList.remove('active'); 
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function switchView(v) {
+            document.getElementById('desktop-view').classList.toggle('active', v==='desktop');
+            document.getElementById('mobile-view').classList.toggle('active', v==='mobile');
+            document.getElementById('tab-desk').classList.toggle('active', v==='desktop');
+            document.getElementById('tab-mob').classList.toggle('active', v==='mobile');
+        }
+    </script>
+</body>
+</html>
