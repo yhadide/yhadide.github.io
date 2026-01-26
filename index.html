@@ -29,7 +29,6 @@
             margin: 0; overflow-x: hidden;
         }
 
-        /* --- CURSOR --- */
         #cursor {
             position: fixed; top: 0; left: 0; width: 20px; height: 20px;
             background: var(--ink); border-radius: 50%; pointer-events: none;
@@ -43,7 +42,6 @@
             * { cursor: auto !important; }
         }
 
-        /* --- MARQUEE --- */
         .marquee-container {
             background: var(--ink); color: var(--white);
             border-bottom: var(--border); padding: 15px 0;
@@ -56,28 +54,25 @@
         }
         @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        /* --- HEADER (MOBILE FIXED) --- */
         header { 
             text-align: center; padding: 80px 20px 40px; position: relative; 
-            overflow: hidden; /* Empêche le débordement horizontal */
+            overflow: hidden;
         }
         
         h1 {
             font-family: 'Lexend Mega', sans-serif; 
-            font-size: clamp(2.5rem, 10vw, 6rem); /* Taille adaptative */
+            font-size: clamp(2.5rem, 10vw, 6rem);
             line-height: 0.9; text-transform: uppercase; margin: 0;
             position: relative; display: inline-block; z-index: 2;
-            max-width: 100%; word-break: break-word; /* Force le retour à la ligne si besoin */
+            max-width: 100%; word-break: break-word;
         }
 
-        /* Glitch Shadow Effect */
         h1::after {
-            content: attr(data-text); /* Récupère le texte depuis le HTML */
+            content: attr(data-text);
             position: absolute; top: 4px; left: 4px;
             width: 100%; height: 100%;
             color: transparent; -webkit-text-stroke: 2px var(--c6);
             font-family: 'Lexend Mega', sans-serif; z-index: -1;
-            /* Pas de white-space: nowrap ici pour permettre le wrap */
         }
 
         .tagline {
@@ -98,7 +93,6 @@
         .social-icon.github { background: #333; color: white; }
         .social-icon.email { background: var(--c1); color: white; }
 
-        /* --- GRID --- */
         .project-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 40px; max-width: 1400px; margin: 40px auto; padding: 0 20px 100px;
@@ -115,6 +109,8 @@
         .card:nth-child(3) .card-header { background: var(--c3); }
         .card:nth-child(4) .card-header { background: var(--c4); color: white; }
         .card:nth-child(5) .card-header { background: var(--c5); }
+        .card:nth-child(6) .card-header { background: #8ecae6; }
+        .card:nth-child(7) .card-header { background: #ffb703; }
 
         .card-header {
             padding: 15px 20px; border-bottom: var(--border); font-family: 'Lexend Mega', sans-serif;
@@ -140,7 +136,6 @@
         }
         .btn-view:hover { background: var(--ink); color: var(--white); }
 
-        /* --- MODAL --- */
         #frame {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: var(--c3); z-index: 10000; transform: translateY(100%);
@@ -154,7 +149,6 @@
             display: flex; justify-content: space-between; align-items: center;
             font-family: 'Lexend Mega', sans-serif; border-bottom: 3px solid var(--white);
         }
-        /* Dynamic Title Styling */
         .window-title { font-size: 1.2rem; }
 
         .close-trigger { 
@@ -175,7 +169,6 @@
             display: flex; flex-direction: column; align-items: center; position: relative;
         }
 
-        /* --- CENTER STAGE VIEW TOGGLE --- */
         .view-toggle-container {
             display: flex; margin-bottom: 40px; 
             background: var(--white); border: 3px solid var(--ink); 
@@ -195,7 +188,6 @@
         .detail-title { font-family: 'Lexend Mega'; font-size: 2.5rem; line-height: 1; margin-bottom: 20px; text-transform: uppercase; }
         .detail-text { font-size: 1rem; line-height: 1.6; flex-grow: 1; }
         
-        /* LAUNCH BUTTON (Inside Modal Only) */
         #launch-btn {
             display: block; margin-top: 30px; padding: 20px; text-align: center;
             background: var(--c2); border: 3px solid var(--ink); color: var(--ink);
@@ -285,6 +277,24 @@
                 <button class="btn-view" onclick="openProject('derrick_desk.png', 'derrick_mob.png', 'Derrick Draa', 'Représentant officiel Carrier/Thermo King en Afrique. Site vitrine B2B pour la vente, maintenance et aménagement de conteneurs Dry & Frigorifiques.', 'https://derrickdraa.com')">OPEN PROJECT</button>
             </div>
         </div>
+        <!-- Offre Proclaimers -->
+        <div class="card">
+            <div class="card-header">Offre Proclaimers <div class="icon-box"><i class="fa-solid fa-bullhorn"></i></div></div>
+            <div class="card-body">
+                <span class="role">Landing Sales</span>
+                <p class="description">Page d’offre dédiée Proclaimers. Positionnement clair, argumentaire commercial et formulaires de prise de contact.</p>
+                <button class="btn-view" onclick="openProject('', '', 'Offre Proclaimers', 'Landing page orientée conversion pour présenter les offres de l’agence Proclaimers : structure persuasive, CTA visibles et mise en avant de la valeur ajoutée.', 'https://offreproclaimers.com')">OPEN PROJECT</button>
+            </div>
+        </div>
+        <!-- Proclaimers Digital -->
+        <div class="card">
+            <div class="card-header">Proclaimers Digital <div class="icon-box"><i class="fa-solid fa-sparkles"></i></div></div>
+            <div class="card-body">
+                <span class="role">Agency Website</span>
+                <p class="description">Site vitrine d’agence digitale. Présentation des services, cas clients et prise de rendez-vous.</p>
+                <button class="btn-view" onclick="openProject('', '', 'Proclaimers Digital', 'Site officiel de l’agence Proclaimers Digital : identité de marque, services marketing et intégration d’un parcours de contact fluide.', 'https://proclaimers.digital')">OPEN PROJECT</button>
+            </div>
+        </div>
     </div>
 
     <div id="frame">
@@ -326,24 +336,13 @@
         }
 
         function openProject(d, m, t, tx, url) {
-            // Set Images
-            document.getElementById('img-desktop').src = d; 
-            document.getElementById('img-mobile').src = m;
-            
-            // Set Text
+            document.getElementById('img-desktop').src = d || '';
+            document.getElementById('img-mobile').src = m || '';
             document.getElementById('desc-title').innerText = t; 
             document.getElementById('desc-text').innerText = tx;
-            
-            // Set Dynamic Window Title
             document.getElementById('window-title').innerText = t.toUpperCase() + ".EXE";
-            
-            // Set Launch Button URL
             document.getElementById('launch-btn').href = url;
-
-            // Reset View to Desktop
             switchView('desktop');
-            
-            // Open Modal
             document.getElementById('frame').classList.add('active'); 
             document.body.style.overflow = 'hidden';
         }
