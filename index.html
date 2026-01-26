@@ -133,6 +133,7 @@
             width: 100%; background: transparent; border: var(--border); padding: 15px;
             font-family: 'Lexend Mega', sans-serif; font-weight: 900; text-transform: uppercase;
             font-size: 1rem; transition: 0.2s; text-align: center; cursor: none;
+            text-decoration: none; color: var(--ink); display: block;
         }
         .btn-view:hover { background: var(--ink); color: var(--white); }
 
@@ -188,14 +189,14 @@
         .detail-title { font-family: 'Lexend Mega'; font-size: 2.5rem; line-height: 1; margin-bottom: 20px; text-transform: uppercase; }
         .detail-text { font-size: 1rem; line-height: 1.6; flex-grow: 1; }
         
-        #launch-btn {
+        #launch-btn-frame {
             display: block; margin-top: 30px; padding: 20px; text-align: center;
             background: var(--c2); border: 3px solid var(--ink); color: var(--ink);
             font-family: 'Lexend Mega'; font-weight: 900; font-size: 1.2rem;
             text-decoration: none; box-shadow: 6px 6px 0 var(--ink); transition: 0.2s;
             text-transform: uppercase; cursor: none;
         }
-        #launch-btn:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 var(--ink); }
+        #launch-btn-frame:hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 var(--ink); }
 
         .view-container { display: none; width: 100%; text-align: center; }
         .view-container.active { display: block; animation: fadeIn 0.5s; }
@@ -212,7 +213,7 @@
             .detail-title { font-size: 1.8rem; }
             .window-title { font-size: 0.9rem; }
             .toggle-btn { padding: 10px 20px; font-size: 0.8rem; }
-            #launch-btn { font-size: 1rem; padding: 15px; }
+            #launch-btn-frame { font-size: 1rem; padding: 15px; }
         }
     </style>
 </head>
@@ -231,7 +232,7 @@
         <div class="tagline">ENGINEERING ROBUST DIGITAL EXPERIENCES</div>
         <div class="social-links">
             <a href="https://linkedin.com/in/youness-hadide" target="_blank" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/youness-hadide" target="_blank" class="social-icon github"><i class="fab fa-github"></i></a>
+            <a href="https://github.com/yhadide" target="_blank" class="social-icon github"><i class="fab fa-github"></i></a>
             <a href="mailto:youness.hadide@gmail.com" class="social-icon email"><i class="fas fa-envelope"></i></a>
         </div>
     </header>
@@ -274,25 +275,25 @@
             <div class="card-body">
                 <span class="role">Corporate Branding</span>
                 <p class="description">TOP 5 Mondial en maintenance de conteneurs. Site corporate pour le leader africain de la logistique Reefer.</p>
-                <button class="btn-view" onclick="openProject('derrick_desk.png', 'derrick_mob.png', 'Derrick Draa', 'Représentant officiel Carrier/Thermo King en Afrique. Site vitrine B2B pour la vente, maintenance et aménagement de conteneurs Dry & Frigorifiques.', 'https://derrickdraa.com')">OPEN PROJECT</button>
+                <button class="btn-view" onclick="openProject('derrick_desk.png', 'derrick_mob.png', 'Derrick Draa', 'Représentant officiel Carrier/Thermo King en Afrique. Site vitrine B2B pour la vente, maintenance et aménagement de conteneurs Dry & Frigorifiques.', 'https://derrick-draa.com')">OPEN PROJECT</button>
             </div>
         </div>
-        <!-- Offre Proclaimers -->
+        
         <div class="card">
             <div class="card-header">Offre Proclaimers <div class="icon-box"><i class="fa-solid fa-bullhorn"></i></div></div>
             <div class="card-body">
                 <span class="role">Landing Sales</span>
                 <p class="description">Page d’offre dédiée Proclaimers. Positionnement clair, argumentaire commercial et formulaires de prise de contact.</p>
-                <button class="btn-view" onclick="openProject('', '', 'Offre Proclaimers', 'Landing page orientée conversion pour présenter les offres de l’agence Proclaimers : structure persuasive, CTA visibles et mise en avant de la valeur ajoutée.', 'https://offreproclaimers.com')">OPEN PROJECT</button>
+                <a href="https://offreproclaimers.com" target="_blank" class="btn-view">LAUNCH WEBSITE</a>
             </div>
         </div>
-        <!-- Proclaimers Digital -->
+        
         <div class="card">
             <div class="card-header">Proclaimers Digital <div class="icon-box"><i class="fa-solid fa-sparkles"></i></div></div>
             <div class="card-body">
                 <span class="role">Agency Website</span>
                 <p class="description">Site vitrine d’agence digitale. Présentation des services, cas clients et prise de rendez-vous.</p>
-                <button class="btn-view" onclick="openProject('', '', 'Proclaimers Digital', 'Site officiel de l’agence Proclaimers Digital : identité de marque, services marketing et intégration d’un parcours de contact fluide.', 'https://proclaimers.digital')">OPEN PROJECT</button>
+                <a href="https://proclaimers.digital" target="_blank" class="btn-view">LAUNCH WEBSITE</a>
             </div>
         </div>
     </div>
@@ -309,7 +310,7 @@
                     <hr style="border: 2px solid #000; margin-bottom: 20px;">
                     <p id="desc-text" class="detail-text"></p>
                 </div>
-                <a id="launch-btn" href="#" target="_blank">LAUNCH WEBSITE <i class="fas fa-external-link-alt"></i></a>
+                <a id="launch-btn-frame" href="#" target="_blank">LAUNCH WEBSITE <i class="fas fa-external-link-alt"></i></a>
             </div>
             
             <div class="project-visuals">
@@ -341,7 +342,7 @@
             document.getElementById('desc-title').innerText = t; 
             document.getElementById('desc-text').innerText = tx;
             document.getElementById('window-title').innerText = t.toUpperCase() + ".EXE";
-            document.getElementById('launch-btn').href = url;
+            document.getElementById('launch-btn-frame').href = url;
             switchView('desktop');
             document.getElementById('frame').classList.add('active'); 
             document.body.style.overflow = 'hidden';
